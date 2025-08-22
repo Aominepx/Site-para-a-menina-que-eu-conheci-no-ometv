@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Aniversário, Meu amor ❤️</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: linear-gradient(to top right, #ffdde1, #ee9ca7);
+      overflow: hidden;
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: #fff;
+      text-shadow: 2px 2px 8px #ff4081;
+      animation: pulse 2s infinite;
+    }
+
+    p {
+      font-size: 1.5em;
+      color: #fff;
+      margin-top: -10px;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .balao {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      background: pink;
+      border-radius: 50% 50% 45% 55%;
+      animation: subir 8s linear infinite;
+    }
+
+    .balao::after {
+      content: "";
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      width: 2px;
+      height: 20px;
+      background: #fff;
+      transform: translateX(-50%);
+    }
+
+    @keyframes subir {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 25px;
+      background: #ff4081;
+      color: #fff;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #e91e63;
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body>
+  <h1>🎉 Feliz Aniversário, gatinha! 🎂</h1>
+  <p>Você é uma pessoa tão incrível e marcante, que eu tive que fazer esse site para você. ❤️</p>
+
+  <button onclick="tocarMusica()">Clique para ouvir a música que estava tocando no meu fone quando falei contigo pela primeira vez 🎶</button>
+
+  <audio id="musica" src="song/ssstik.io_1755879646783.mp3"></audio>
+
+  <script>
+    // Criando vários balões coloridos
+    const cores = ["#ff4081", "#ffeb3b", "#4caf50", "#2196f3", "#9c27b0"];
+    for (let i = 0; i < 20; i++) {
+      let balao = document.createElement("div");
+      balao.classList.add("balao");
+      balao.style.left = Math.random() * 100 + "vw";
+      balao.style.background = cores[Math.floor(Math.random() * cores.length)];
+      balao.style.animationDuration = (5 + Math.random() * 5) + "s";
+      document.body.appendChild(balao);
+    }
+
+    function tocarMusica() {
+      document.getElementById("musica").play();
+    }
+  </script>
+</body>
+</html>
